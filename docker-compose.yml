@@ -1,0 +1,17 @@
+services:
+  date-app:
+    image: date-app:latest
+    container_name: date-app
+    ports:
+      - "4444:3000"
+    restart: unless-stopped
+    environment:
+      # Genereer een hash met: node hash-password.js jouw_wachtwoord
+      - ADMIN_PASSWORD=$2b$12$$vervang_dit_met_jouw_eigen_hash
+      - GMAIL_USER=jij@gmail.com
+      - GMAIL_PASS=xxxx xxxx xxxx xxxx
+    volumes:
+      - date-app-data:/app/data
+
+volumes:
+  date-app-data:
